@@ -1,0 +1,264 @@
+:root {
+    --bg: #f8f9fa;
+    --text: #333;
+    --main-cpu: #e54d42;
+    --section-bg: #ececec;
+    --item-bg: #444;
+    --item-text: #fff;
+    --accent: #e54d42;
+    --border: #ccc;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.app-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 15px;
+}
+
+h1 {
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.subtitle {
+    color: #666;
+    margin-top: 5px;
+}
+
+.hint {
+    background: #fff;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    border: 1px solid var(--border);
+    color: #888;
+}
+
+/* Diagram Layout */
+.diagram-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 20px;
+}
+
+.col-left,
+.col-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Blocks styling */
+.block {
+    background: #444;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.main-cpu {
+    background: var(--main-cpu);
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.main-cpu .label {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.main-cpu .content {
+    font-family: 'JetBrains Mono';
+    font-size: 1rem;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.small {
+    padding: 10px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.section-container {
+    background: var(--section-bg);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+}
+
+.section-header {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #666;
+    margin-bottom: 12px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* Peripherals Grid */
+.peri-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* RTC & Security Grid */
+.rtc-grid,
+.security-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+/* Items */
+.item {
+    background: #444;
+    color: #fff;
+    padding: 12px;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.item.square {
+    height: 80px;
+}
+
+/* Interactivity */
+.clickable {
+    cursor: pointer;
+}
+
+.clickable:hover {
+    transform: translateY(-2px);
+    background: #555;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.main-cpu:hover {
+    background: #ff5e53 !important;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 40px;
+    width: 80%;
+    max-width: 700px;
+    border-radius: 20px;
+    position: relative;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+.close-btn {
+    position: absolute;
+    right: 25px;
+    top: 15px;
+    font-size: 30px;
+    cursor: pointer;
+    color: #999;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+#modal-body h2 {
+    color: var(--accent);
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-top: 0;
+}
+
+#modal-body p {
+    line-height: 1.8;
+    color: #555;
+    font-size: 1.1rem;
+}
+
+.lecture-note {
+    background: #f0f7ff;
+    border-left: 5px solid #007aff;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 0 8px 8px 0;
+}
+
+.lecture-note h4 {
+    margin-top: 0;
+    color: #0056b3;
+}
+
+.ref-link {
+    display: inline-block;
+    margin-top: 25px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.ref-link:hover {
+    opacity: 0.9;
+    transform: scale(1.05);
+}
+
+@media (max-width: 900px) {
+    .diagram-grid {
+        grid-template-columns: 1fr;
+    }
+}
